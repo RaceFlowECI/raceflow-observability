@@ -24,7 +24,7 @@ chk "$AM/-/healthy"     "Alertmanager"
 
 echo ""
 echo "Datasources Grafana:"
-curl -sf -u admin:raceflow2026 "$GRAF/api/datasources" 2>/dev/null \
+curl -sf -u "admin:${GRAFANA_ADMIN_PASSWORD:?Define GRAFANA_ADMIN_PASSWORD}" "$GRAF/api/datasources" 2>/dev/null \
   | jq -r '.[].name | "  " + .' || echo "  (no disponible)"
 
 echo ""
