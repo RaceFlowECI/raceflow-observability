@@ -68,7 +68,7 @@ az storage file upload --share-name grafana-provisioning --source datasources.ym
 az storage file upload --share-name grafana-dashboards   --source ../../observability/grafana/dashboards/raceflow-overview.json              --path raceflow-overview.json          --account-name $STORAGE --account-key "$KEY"
 
 # 4. Elegir una contraseña de admin de Grafana (esta instancia es publica,
-#    no reutilizar la de docker-compose/raceflow2026)
+#    no reutilizar la de docker compose)
 read -s -p "Grafana admin password: " GRAFANA_PASSWORD
 
 # 5. Generar el manifest real (con la key y el password) sin commitear el resultado

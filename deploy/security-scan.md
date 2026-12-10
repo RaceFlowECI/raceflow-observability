@@ -34,7 +34,7 @@ Check: CKV_SECRET_6: "Base64 High Entropy String"
 ## Análisis y decisión
 
 El hallazgo es real: `docker-compose.yml` tiene `GF_SECURITY_ADMIN_PASSWORD:
-raceflow2026` en texto plano. **Riesgo aceptado, no corregido**, porque:
+<valor retirado>` en texto plano. **Riesgo aceptado, no corregido**, porque:
 
 - `docker-compose.yml` es exclusivamente para desarrollo local -- nunca se
   despliega a un entorno público, y Grafana ahí solo escucha en
@@ -49,6 +49,10 @@ Esto es exactamente el tipo de decisión que una revisión de seguridad real
 debe documentar: no todo hallazgo se corrige, pero todo hallazgo debe
 quedar evaluado y con una razón explícita por la que se acepta o se
 corrige -- no simplemente ignorado en silencio.
+
+> **Actualización:** el riesgo ya no se acepta. La contraseña se toma de la
+> variable `GRAFANA_ADMIN_PASSWORD` y los puertos se publican solo en
+> `127.0.0.1`. El valor anterior sigue en el historial de git y no debe reutilizarse.
 
 ## CI
 

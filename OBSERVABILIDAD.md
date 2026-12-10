@@ -431,7 +431,7 @@ Demostrar el ciclo completo de detección → notificación → resolución del 
 
 ### Componentes
 
-**`SimulationController`** en `raceflow-realtime-service`:
+**`SimulationController`** en `raceflow-realtime-service` (solo se activa con `SPRING_PROFILES_ACTIVE=lab`):
 
 ```
 POST /api/simulate/slow-ranking?delayMs=1500&count=30
@@ -503,7 +503,7 @@ bash scripts/verify-stack.sh
 
 | Herramienta | URL | Credenciales |
 |---|---|---|
-| **Grafana** | http://localhost:3000 | admin / raceflow2026 |
+| **Grafana** | http://localhost:3000 | admin / valor de `GRAFANA_ADMIN_PASSWORD` |
 | **Prometheus** | http://localhost:9091 | — |
 | **Alertmanager** | http://localhost:9093 | — |
 | **Loki** (ready) | http://localhost:3100/ready | — |
