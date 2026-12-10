@@ -2,7 +2,7 @@
 # Verificación rápida del stack — ejecutar tras docker compose up -d
 set -euo pipefail
 
-PROM="http://localhost:9090"
+PROM="http://localhost:9091"  # puerto del host; entre contenedores sigue siendo 9090
 GRAF="http://localhost:3000"
 LOKI="http://localhost:3100"
 TEMPO="http://localhost:3200"

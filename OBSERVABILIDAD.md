@@ -504,7 +504,7 @@ bash scripts/verify-stack.sh
 | Herramienta | URL | Credenciales |
 |---|---|---|
 | **Grafana** | http://localhost:3000 | admin / raceflow2026 |
-| **Prometheus** | http://localhost:9090 | — |
+| **Prometheus** | http://localhost:9091 | — |
 | **Alertmanager** | http://localhost:9093 | — |
 | **Loki** (ready) | http://localhost:3100/ready | — |
 | **Tempo** (ready) | http://localhost:3200/ready | — |
