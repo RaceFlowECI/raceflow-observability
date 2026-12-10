@@ -25,9 +25,11 @@ chk "$AM/-/healthy"     "Alertmanager"
 echo ""
 echo "Datasources Grafana:"
 # El README pide guardar la contraseña en .env; Compose la lee de ahí pero el
-# shell no, así que se toma del .env si no está exportada.
-if [ -z "${GRAFANA_ADMIN_PASSWORD:-}" ] && [ -f "$(dirname "$0")/../.env" ]; then
-  GRAFANA_ADMIN_PASSWORD=$(grep -E '^GRAFANA_ADMIN_PASSWORD=' "$(dirname "$0")/../.env" | tail -1 | cut -d= -f2- | tr -d '"'"'"'')
+# shell no. Si no está exportada se pide a Compose el valor ya resuelto, que
+# aplica las mismas reglas de comillas y escapes que recibe Grafana.
+if [ -z "${GRAFANA_ADMIN_PASSWORD:-}" ]; then
+  GRAFANA_ADMIN_PASSWORD=$(docker compose -f "$(dirname "$0")/../docker-compose.yml" config --format json 2>/dev/null \
+    | jq -r '.services.grafana.environment.GF_SECURITY_ADMIN_PASSWORD // empty') || true
 fi
 curl -sf -u "admin:${GRAFANA_ADMIN_PASSWORD:?Define GRAFANA_ADMIN_PASSWORD}" "$GRAF/api/datasources" 2>/dev/null \
   | jq -r '.[].name | "  " + .' || echo "  (no disponible)"
