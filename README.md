@@ -7,7 +7,7 @@ Stack de observabilidad completo para RaceFlow usando Docker Compose.
 | Servicio | Puerto | Rol |
 |---|---|---|
 | Prometheus | 9090 | Scraping de metricas (/actuator/prometheus) |
-| Grafana | 3000 | Dashboards — admin / raceflow2026 |
+| Grafana | 3000 | Dashboards — admin / valor de `GRAFANA_ADMIN_PASSWORD` |
 | Loki | 3100 | Almacenamiento de logs |
 | Promtail | — | Recoleccion de logs JSON desde los servicios |
 | Tempo | 3200 / 4317 / 4318 | Backend de trazas OTLP |
@@ -56,6 +56,14 @@ Proyecto/
 
 ## Levantar el stack
 
+Antes de arrancar, define la contraseña de Grafana en un archivo `.env` (ignorado por git):
+
+```env
+GRAFANA_ADMIN_PASSWORD=<tu-contraseña>
+```
+
+Todos los puertos se publican solo en `127.0.0.1`. Si ya tenías el volumen de Grafana creado, conserva la contraseña anterior; cámbiala con `docker compose exec grafana grafana-cli admin reset-admin-password <nueva>`.
+
 ```bash
 cd raceflow-observability
 docker compose up -d
@@ -66,8 +74,8 @@ docker compose ps
 
 | UI | URL | Credenciales |
 |---|---|---|
-| Grafana | http://localhost:3000 | admin / raceflow2026 |
-| Prometheus | http://localhost:9090 | — |
+| Grafana | http://localhost:3000 | admin / valor de `GRAFANA_ADMIN_PASSWORD` |
+| Prometheus | http://localhost:9091 | — |
 | Loki (ready) | http://localhost:3100/ready | — |
 | Tempo (ready) | http://localhost:3200/ready | — |
 
@@ -75,10 +83,10 @@ docker compose ps
 
 ```bash
 # Targets activos
-open http://localhost:9090/targets
+open http://localhost:9091/targets
 
 # Query rapida
-curl -s "http://localhost:9090/api/v1/query?query=up{job=~'raceflow-.*'}" | jq .
+curl -s "http://localhost:9091/api/v1/query?query=up{job=~'raceflow-.*'}" | jq .
 ```
 
 ## Logs en Loki (LogQL)

@@ -3,14 +3,14 @@
 # Simulación de incidente RaceFlow — Tarea 7
 # Pre-requisitos:
 #   1. docker compose up -d
-#   2. raceflow-realtime-service en :8083 (con feature/incident-simulation)
+#   2. raceflow-realtime-service en :8083 arrancado con SPRING_PROFILES_ACTIVE=lab
 #   3. node scripts/webhook-receiver.js  (otro terminal)
 #   4. jq instalado
 # ============================================================
 set -euo pipefail
 
 REALTIME_URL="http://localhost:8083"
-PROMETHEUS_URL="http://localhost:9090"
+PROMETHEUS_URL="http://localhost:9091"  # puerto del host
 ALERTMANAGER_URL="http://localhost:9093"
 DELAY_MS=1500
 COUNT=30

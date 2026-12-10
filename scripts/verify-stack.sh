@@ -2,7 +2,7 @@
 # Verificación rápida del stack — ejecutar tras docker compose up -d
 set -euo pipefail
 
-PROM="http://localhost:9090"
+PROM="http://localhost:9091"  # puerto del host; entre contenedores sigue siendo 9090
 GRAF="http://localhost:3000"
 LOKI="http://localhost:3100"
 TEMPO="http://localhost:3200"
@@ -24,7 +24,14 @@ chk "$AM/-/healthy"     "Alertmanager"
 
 echo ""
 echo "Datasources Grafana:"
-curl -sf -u admin:raceflow2026 "$GRAF/api/datasources" 2>/dev/null \
+# El README pide guardar la contraseña en .env; Compose la lee de ahí pero el
+# shell no. Si no está exportada se pide a Compose el valor ya resuelto, que
+# aplica las mismas reglas de comillas y escapes que recibe Grafana.
+if [ -z "${GRAFANA_ADMIN_PASSWORD:-}" ]; then
+  GRAFANA_ADMIN_PASSWORD=$(docker compose -f "$(dirname "$0")/../docker-compose.yml" config --format json 2>/dev/null \
+    | jq -r '.services.grafana.environment.GF_SECURITY_ADMIN_PASSWORD // empty') || true
+fi
+curl -sf -u "admin:${GRAFANA_ADMIN_PASSWORD:?Define GRAFANA_ADMIN_PASSWORD}" "$GRAF/api/datasources" 2>/dev/null \
   | jq -r '.[].name | "  " + .' || echo "  (no disponible)"
 
 echo ""

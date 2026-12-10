@@ -1,5 +1,8 @@
 .DS_Store
 Thumbs.db
 
+# Contraseñas locales para docker compose
+.env
+
 # Evidencia generada en simulaciones locales
 evidence/
