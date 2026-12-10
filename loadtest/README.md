@@ -36,21 +36,30 @@ solo el resumen final de la terminal):
 
 ```bash
 K6_PROMETHEUS_RW_SERVER_URL=http://localhost:9091/api/v1/write \
+K6_PROMETHEUS_RW_TREND_STATS='p(95),p(99),min,max' \
 BASE_URL=https://raceflow-gateway-g8csc0dfh0dxhcax.mexicocentral-01.azurewebsites.net \
   k6 run -o experimental-prometheus-rw raceflow-load-test.js
 ```
 
-Luego, en Grafana (`http://localhost:3000`, `admin` / valor de `GRAFANA_ADMIN_PASSWORD`):
+`K6_PROMETHEUS_RW_TREND_STATS` hace que k6 exporte p95, mínimo y máximo además
+de p99 (lo único que exporta por defecto); sin eso esas columnas del dashboard
+quedan vacías.
+
+Luego, en Grafana (`http://localhost:3000`, usuario `admin`; la contraseña es
+`GRAFANA_ADMIN_PASSWORD` de tu `.env`, la misma que usa `docker-compose.yml`):
 
 1. Importar el dashboard oficial de k6 para Prometheus: **Dashboards → New →
    Import**, ID `19665` (fuente de datos: `Prometheus`).
-2. Abrirlo *antes* de lanzar `k6 run` -- los paneles se llenan en vivo con la
-   rampa de VUs mientras corre.
+2. Abrirlo *antes* de lanzar `k6 run` y activar el refresco automático (selector
+   de la esquina superior derecha, por ejemplo `5s`): el dashboard viene con el
+   refresco apagado y sin él los paneles no se actualizan solos.
 3. Para correlacionar con el resto del sistema, tener también abierto "RaceFlow —
-   Vista General" en otra pestaña: la subida de `Requests/s` y `Ranking
-   latencia p99` en ese dashboard debe coincidir en el tiempo con la rampa de
-   VUs del dashboard de k6 -- es la evidencia visual de que la carga generada
-   realmente está llegando al sistema.
+   Vista General" en otra pestaña: la subida de `Requests/s` en ese dashboard
+   debe coincidir en el tiempo con la rampa de VUs del dashboard de k6 -- es la
+   evidencia visual de que la carga generada realmente está llegando al
+   sistema. `Ranking latencia p99` no tiene por qué subir: esta prueba solo hace
+   peticiones REST y no envía posiciones GPS por WebSocket, que son las que
+   recalculan el ranking; validarlo requiere una carga WebSocket.
 
 ## Correlación con el dashboard de Grafana
 
