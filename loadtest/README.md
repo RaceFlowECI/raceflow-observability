@@ -35,18 +35,18 @@ así que k6 puede escribirle sus métricas directamente mientras corre la prueba
 solo el resumen final de la terminal):
 
 ```bash
-K6_PROMETHEUS_RW_SERVER_URL=http://localhost:9090/api/v1/write \
+K6_PROMETHEUS_RW_SERVER_URL=http://localhost:9091/api/v1/write \
 BASE_URL=https://raceflow-gateway-g8csc0dfh0dxhcax.mexicocentral-01.azurewebsites.net \
   k6 run -o experimental-prometheus-rw raceflow-load-test.js
 ```
 
-Luego, en Grafana (`http://localhost:3000`, `admin` / `raceflow2026`):
+Luego, en Grafana (`http://localhost:3000`, `admin` / valor de `GRAFANA_ADMIN_PASSWORD`):
 
 1. Importar el dashboard oficial de k6 para Prometheus: **Dashboards → New →
    Import**, ID `19665` (fuente de datos: `Prometheus`).
 2. Abrirlo *antes* de lanzar `k6 run` -- los paneles se llenan en vivo con la
    rampa de VUs mientras corre.
-3. Para correlacionar con el resto del sistema, tener also abierto "RaceFlow —
+3. Para correlacionar con el resto del sistema, tener también abierto "RaceFlow —
    Vista General" en otra pestaña: la subida de `Requests/s` y `Ranking
    latencia p99` en ese dashboard debe coincidir en el tiempo con la rampa de
    VUs del dashboard de k6 -- es la evidencia visual de que la carga generada
