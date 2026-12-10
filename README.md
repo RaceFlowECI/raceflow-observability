@@ -75,7 +75,7 @@ docker compose ps
 | UI | URL | Credenciales |
 |---|---|---|
 | Grafana | http://localhost:3000 | admin / valor de `GRAFANA_ADMIN_PASSWORD` |
-| Prometheus | http://localhost:9090 | — |
+| Prometheus | http://localhost:9091 | — |
 | Loki (ready) | http://localhost:3100/ready | — |
 | Tempo (ready) | http://localhost:3200/ready | — |
 
@@ -83,10 +83,10 @@ docker compose ps
 
 ```bash
 # Targets activos
-open http://localhost:9090/targets
+open http://localhost:9091/targets
 
 # Query rapida
-curl -s "http://localhost:9090/api/v1/query?query=up{job=~'raceflow-.*'}" | jq .
+curl -s "http://localhost:9091/api/v1/query?query=up{job=~'raceflow-.*'}" | jq .
 ```
 
 ## Logs en Loki (LogQL)

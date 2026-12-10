@@ -10,7 +10,7 @@
 set -euo pipefail
 
 REALTIME_URL="http://localhost:8083"
-PROMETHEUS_URL="http://localhost:9090"
+PROMETHEUS_URL="http://localhost:9091"  # puerto del host
 ALERTMANAGER_URL="http://localhost:9093"
 DELAY_MS=1500
 COUNT=30
