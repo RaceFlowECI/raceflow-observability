@@ -112,13 +112,13 @@ properties:
   ipAddress:
     type: Public
     dnsNameLabel: raceflow-observability
+    # Only Grafana (which requires a login) is published. Prometheus (9090)
+    # and Alertmanager (9093) have no authentication, so they stay private:
+    # the containers share one network namespace and still reach each other
+    # on localhost, and Grafana queries Prometheus internally.
     ports:
       - protocol: tcp
         port: 3000
-      - protocol: tcp
-        port: 9090
-      - protocol: tcp
-        port: 9093
 
   # Volumes reference an Azure Files share per mount target (ACI mounts
   # the *whole* share at the container path -- a single shared file share

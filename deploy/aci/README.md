@@ -88,7 +88,9 @@ rm /tmp/container-group-real.yml
 az container show --resource-group rg-raceflow-lab --name raceflow-observability \
   --query "containers[].{name:name, state:instanceView.currentState.state}" -o table
 
-curl http://raceflow-observability.mexicocentral.azurecontainer.io:9090/api/v1/targets
+# Prometheus no es público: consultar los targets desde dentro del grupo
+az container exec --resource-group rg-raceflow-lab --name raceflow-observability \
+  --container-name prometheus --exec-command "wget -qO- http://localhost:9090/api/v1/targets"
 ```
 
 ## Acceso
@@ -96,13 +98,13 @@ curl http://raceflow-observability.mexicocentral.azurecontainer.io:9090/api/v1/t
 | UI | URL | Credenciales |
 |---|---|---|
 | Grafana | http://raceflow-observability.mexicocentral.azurecontainer.io:3000 | admin / la que elegiste en el paso 4 |
-| Prometheus | http://raceflow-observability.mexicocentral.azurecontainer.io:9090 | — |
-| Alertmanager | http://raceflow-observability.mexicocentral.azurecontainer.io:9093 | — |
 
-**Nota:** Prometheus y Alertmanager quedan expuestos sin autenticacion en
-esta config (igual que en local). Aceptable para una demo de duracion
-corta; si se deja el container group corriendo por mas tiempo, restringir
-`ipAddress.ports` o ponerlos detras de un proxy con auth.
+Solo Grafana es público. Prometheus (9090) y Alertmanager (9093) no tienen
+autenticación, así que **no** se publican en `ipAddress.ports`: los
+contenedores se comunican por `localhost` dentro del grupo. Para consultar
+métricas usar Grafana → Explore (datasource Prometheus), y para ver alertas
+Grafana → Alerting. Si hace falta la UI de Prometheus o Alertmanager, usar
+`az container exec` como en *Verificar* en lugar de volver a abrir los puertos.
 
 ## Apagar / borrar
 
